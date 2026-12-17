@@ -43,7 +43,7 @@ if(Serial.available() > 0) {
         while(1) {
 
 // When something is inputted, activate the buzzer and LEDs for an infinite amount of time
-        if(Serial.available() > 2) {
+        if(Serial.available() > 0) {
           while(1) {
           digitalWrite(buzzer,HIGH);
           delay(100);
