@@ -1,4 +1,4 @@
-int buzzer = 13;
+int buzzer = 12;
 int rightLED = 5;
 int leftLED = 3;
 int delays = 300;
@@ -54,6 +54,13 @@ if(Serial.available() > 0) {
           delay(delays);
           digitalWrite(rightLED,HIGH);
           digitalWrite(leftLED,LOW);
+          delays-= 10;
+          digitalWrite(buzzer,HIGH);
+          delay(delays);
+          digitalWrite(buzzer,LOW);
+          delay(delays);
+          digitalWrite(leftLED,HIGH);
+          digitalWrite(rightLED,LOW);
           }
         }
         }
@@ -61,6 +68,8 @@ if(Serial.available() > 0) {
     }
     }
   }
+}
+}
 }
 }
 }
