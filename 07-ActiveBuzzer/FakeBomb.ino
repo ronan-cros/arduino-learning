@@ -45,22 +45,36 @@ if(Serial.available() > 0) {
 
 // When something is inputted, activate the buzzer and LEDs for an infinite amount of time
         if(Serial.available() > 0) {
-          while(1) {
-          for(int i = 0; i < 29; i+= 1) {
-          delays-= 10;
-          digitalWrite(buzzer,HIGH);
-          delay(delays);
-          digitalWrite(buzzer,LOW);
-          delay(delays);
-          digitalWrite(rightLED,HIGH);
-          digitalWrite(leftLED,LOW);
-          delays-= 10;
+          for(int i = 0; i < 14; i+= 1) { // Decrease the frequency of the buzzer until the delay between each sound reaches 20ms.
+            delays-= 10;
+            digitalWrite(buzzer,HIGH);
+            delay(delays);
+            digitalWrite(buzzer,LOW);
+            delay(delays);
+            digitalWrite(rightLED,HIGH);
+            digitalWrite(leftLED,LOW);
+            delays-= 10;
+            digitalWrite(buzzer,HIGH);
+            delay(delays);
+            digitalWrite(buzzer,LOW);
+            delay(delays);
+            digitalWrite(leftLED,HIGH);
+            digitalWrite(rightLED,LOW);
+            }
+          delays-= 10; // Reduce the delay to 10ms.
           digitalWrite(buzzer,HIGH);
           delay(delays);
           digitalWrite(buzzer,LOW);
           delay(delays);
           digitalWrite(leftLED,HIGH);
           digitalWrite(rightLED,LOW);
+          while(1) { // Keep the buzzer on and the light on forever without changing frequency.
+            digitalWrite(buzzer,HIGH);
+            delay(delays);
+            digitalWrite(buzzer,LOW);
+            delay(delays);
+            digitalWrite(rightLED,HIGH);
+            digitalWrite(leftLED,HIGH);
           }
         }
         }
@@ -68,8 +82,5 @@ if(Serial.available() > 0) {
     }
     }
   }
-}
-}
-}
 }
 }
